@@ -1653,6 +1653,7 @@ namespace RagnaroksWrath.Tests
         private static readonly HashSet<string> AddedSinceLayout2 = new HashSet<string>(StringComparer.Ordinal)
         {
             ConfigLedger.Slot(ModConfig.FireSection, "LightningHurtsPlayers"),
+            ConfigLedger.Slot(ModConfig.ConsequenceSection, "BarrenIgnoredPickables"),
             ConfigLedger.Slot(ModConfig.VisualsSection, "LightningBoltsEnabled"),
             ConfigLedger.AdvancedSlot(ModConfig.FireSection, "LightningDamage"),
             ConfigLedger.AdvancedSlot(ModConfig.FireSection, "LightningHurtRadiusMeters"),
@@ -2645,6 +2646,42 @@ namespace RagnaroksWrath.Tests
                 && !ConsequenceMath.IsPassivePrefab("BoarPiggy(Clone)", "Deer,Boar,Hare")
                 && !ConsequenceMath.IsPassivePrefab("Deer(Clone)", "")
                 && !ConsequenceMath.IsPassivePrefab("", "Deer"));
+
+            // Barren ground refused EVERY pickable until 2026-11-29, stones and flint included.
+            // The shipped list must free what lies on the ground and keep refusing what grows.
+            string exempt = ConsequenceMath.DefaultBarrenExemptPickables;
+            Check("barren ground still gives up stone, flint, branches, ore and boss items by default",
+                ConsequenceMath.IsBarrenExempt("Pickable_Stone(Clone)", exempt)
+                && ConsequenceMath.IsBarrenExempt("Pickable_Flint(Clone)", exempt)
+                && ConsequenceMath.IsBarrenExempt("Pickable_Branch(Clone)", exempt)
+                && ConsequenceMath.IsBarrenExempt("Pickable_Tin(Clone)", exempt)
+                && ConsequenceMath.IsBarrenExempt("Pickable_SurtlingCoreStand(Clone)", exempt)
+                && ConsequenceMath.IsBarrenExempt("Pickable_DragonEgg(Clone)", exempt));
+            Check("and still refuses what the land grows: berries, mushrooms, wild crops, planted crops",
+                !ConsequenceMath.IsBarrenExempt("RaspberryBush(Clone)", exempt)
+                && !ConsequenceMath.IsBarrenExempt("BlueberryBush(Clone)", exempt)
+                && !ConsequenceMath.IsBarrenExempt("Pickable_Mushroom(Clone)", exempt)
+                && !ConsequenceMath.IsBarrenExempt("Pickable_Mushroom_yellow(Clone)", exempt)
+                && !ConsequenceMath.IsBarrenExempt("Pickable_Thistle(Clone)", exempt)
+                && !ConsequenceMath.IsBarrenExempt("Pickable_Barley_Wild(Clone)", exempt)
+                && !ConsequenceMath.IsBarrenExempt("Pickable_Carrot(Clone)", exempt));
+            Check("the default list has no blank or duplicate entry",
+                ((Func<bool>)(() => {
+                    var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                    foreach (string e in exempt.Split(','))
+                        if (e.Trim().Length == 0 || e.Trim() != e || !seen.Add(e)) return false;
+                    return seen.Count == 40; }))());
+            Check("an admin's own list is total: it replaces the default, and empty exempts nothing",
+                ConsequenceMath.IsBarrenExempt("RaspberryBush(Clone)", "raspberrybush, Pickable_Stone")
+                && !ConsequenceMath.IsBarrenExempt("Pickable_Flint(Clone)", "raspberrybush, Pickable_Stone")
+                && !ConsequenceMath.IsBarrenExempt("Pickable_Stone(Clone)", "")
+                && !ConsequenceMath.IsBarrenExempt("Pickable_Stone(Clone)", " , ,"));
+            Check("an exact match: Pickable_Stone never frees Pickable_StoneRock by prefix",
+                !ConsequenceMath.IsBarrenExempt("Pickable_StoneRock(Clone)", "Pickable_Stone"));
+            Check("a changed list is read fresh, not served from the cache",
+                ConsequenceMath.IsBarrenExempt("Pickable_Stone", "Pickable_Stone")
+                && !ConsequenceMath.IsBarrenExempt("Pickable_Stone", "Pickable_Flint")
+                && ConsequenceMath.IsBarrenExempt("Pickable_Stone", "Pickable_Stone"));
 
             // The wild answers a war (Patch_SpawnWar): the chance rises, it never falls, and
             // nothing moves at peace. Only the chance: the cap is vanilla's and is not an input.

@@ -1,3 +1,24 @@
+# Session handoff — 2026-11-29 (0.30.1: barren ground spares stone and flint; storms and titles stop reaching the whole server)
+
+Read `CLAUDE.md`'s Current state first: it has what changed and the test evidence. Nothing is
+committed; the working tree on `main` holds 0.30.1 (version in all three places, CHANGELOG, README
+forged to schema v3.1 from the new `README.src.md` + `readme_gen.py`, `docs/CONFIG.md` and
+`tools/config-guide/guides.json`).
+
+Next steps, in order:
+1. Branch, commit, open the PR (owner's call when).
+2. (Done 2026-11-29.) `docs/CONFIG.md` was regenerated from the cfg files the autotest's 0.30.1 boot
+   wrote. That also fixed older drift: `LockConfiguration` and `StormForcedEnvironment` were missing
+   from it, and four descriptions were stale.
+3. Package from a fresh clone of the pushed commit (`tools/package.ps1`). FireFront pin 1.0.4 is
+   unchanged; check the store still serves it before upload.
+4. One look in a real client: the barren hover line on a berry bush beside a flint, and the storm
+   banner seen from inside and NOT from outside.
+
+Open question for the owner: seven pickables were left off the default list because their nature
+was unclear: `Pickable_HardRockOffspring`, `Pickable_MeatPile`, `Pickable_Hairstrands01/02`,
+`hanging_hairstrands`, `LuredWisp`, `Pickable_RoyalJelly`, `Pickable_GlowWorm`.
+
 # Session handoff — 2026-09-25 (0.29.0: the wild answers a spawn war again)
 
 **0.29.0** is PR #13 (`Patch_SpawnWar`, `ContestWildMaxSpawned` retired at config version 3,

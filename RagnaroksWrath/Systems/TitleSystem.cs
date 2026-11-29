@@ -35,6 +35,10 @@ namespace RavenIron.RagnaroksWrath.Systems
         public const string Stormrider = "Stormrider";
         public const string Plaguewalker = "Plaguewalker";
         public const string Winterborn = "Winterborn";
+
+        /// <summary>How near another player must stand to see someone earn a title: the same
+        /// reach as every other zone-local line this mod speaks.</summary>
+        private const float TitleWitnessRadius = 64f;
         public const string Ashbringer = "Ashbringer";
         public const string Warden = "Warden";
         public const string Despoiler = "Despoiler";
@@ -194,11 +198,21 @@ namespace RavenIron.RagnaroksWrath.Systems
             RagnaroksWrath.Log.LogInfo($"[{Name}] {name} ({playerId}) earned {title}" +
                 (worn == title ? "." : $"; still wearing {worn ?? "nothing"} by choice."));
 
+            if (!ModConfig.AnnounceTitles.Value) return;
+
+            // The earner hears it wherever they stand, and the players beside them see it happen.
+            // Nobody else: a whole server told that one player became Winterborn was noise, and
+            // the owner asked for it to stop (2026-11-29).
+            MessageFeed.ToCharacter(zdo, worn == title
+                ? $"You are now {title}."
+                : $"You have earned {title}. Type /wrath title in chat to wear it.");
+
             // Reject the placeholder names the identity sheet warns about; an announcement
             // naming "Stranger" is worse than none.
-            if (ModConfig.AnnounceTitles.Value
-                && !string.IsNullOrEmpty(name) && name != "Stranger" && name != "...")
-                MessageFeed.ToEveryone(worn == title ? $"{name} is now {title}." : $"{name} has earned {title}.");
+            if (!string.IsNullOrEmpty(name) && name != "Stranger" && name != "...")
+                MessageFeed.ToPlayersNear(zdo.GetPosition(), TitleWitnessRadius,
+                    worn == title ? $"{name} is now {title}." : $"{name} has earned {title}.",
+                    MessageFeed.Placement.TopLeft, exceptPlayerId: playerId);
         }
     }
 }

@@ -369,7 +369,7 @@ overlap if it is ever installed alongside.
   `wrath status` say the session may be running on defaults until a restart. The old code said
   "every value binds exactly as it always did", which stopped being true the day the sections moved.
 
-- **Many settings are read on each PLAYER's game, not the server's — 44 of the 145.** The health
+- **Many settings are read on each PLAYER's game, not the server's — 49 of the 152** by `guides.json`'s client flags on 2026-11-29 (stale whenever a setting is added or moves where it is read). The health
   switch, regen effects and exposure tiers, frost chill, the farming switch, crop list and growth
   slowdown, the whole Consequence section and the wildlife list (`Patch_Consequence` and
   `ConsequenceEffects` run where pickables, plants and spawns are live, which a dedicated server never
@@ -496,6 +496,29 @@ overlap if it is ever installed alongside.
 ---
 
 ## Current state
+
+**0.30.1 (2026-11-29, working tree, NOT committed, packaged or uploaded): two reported fixes.**
+(1) Barren ground refused EVERY pickable, stone and flint included; it now spares the names in the new
+main-file setting `BarrenIgnoredPickables` (40 vanilla prefabs by default: minerals, dead wood, cores,
+eggs, remains, dwarven goods; `ConsequenceMath.DefaultBarrenExemptPickables`). The grudge refusal does
+not read the list. (2) Storms and titles reached the whole server: `WeatherSystem` sent its own
+"A devastating storm gathers." / "The storm passes." to everybody on top of vanilla's in-area banner,
+and `TitleSystem` sent every title to everybody. Both `ToEveryone` calls are gone: vanilla's
+`m_startMessage`/`m_endMessage` already reach every player inside the storm (client side,
+`RandEventSystem` `SetActiveEvent`, end=true on clear, natural or `wrath storm stop`), and a title
+goes to its earner (`MessageFeed.ToCharacter`, not rate-limited) and to players within 64 m
+(`ToPlayersNear` with `exceptPlayerId`). Owner's call; it reverses the old "world-wide on purpose" comment.
+**VERIFIED on a headless 1.0.31 dedicated server by `~/valheim-testbed/autotest-ragnarokswrath/run.sh`
+(outside the repo): 17 of 17 PASS, 0 exceptions, on the build with sha256 84cb3ffa…297e.** Real
+Pickable prefabs through `Pickable.Interact` (a probe on `RPC_Pick` records the pick and skips its
+body, which needs a local player); three FAKE players (persistent character ZDOs with their own
+owner uid, appended to `ZNet.GetAllCharacterZDOS`) and a probe on `ZRoutedRpc.InvokeRoutedRPC`
+recording every `ShowMessage` and its addressee. **Control: the same rig on the pre-fix `main`
+(0b4a906, 0.30.0 code) FAILS T01/T02/T03/S04**, sending "A devastating storm gathers.",
+"TesterA is now Stormrider." and "The storm passes." to everybody. The barren half cannot run on
+0.30.0 (no such field); B06, an emptied list refusing flint, is its in-build control.
+NOT verified: a real client's eyes on the hover line and the banner, and a second real player.
+Harness 559/559. Built on Linux against a `libs\` made by publicizing libs-Tools' 1.0.31 set.
 
 **0.30.0 cut 2026-11-17 (pins FireFront 1.0.4, BepInExPack 5.4.2360; both live on Hexium and
 Thunderstore that day), packaged from a fresh clone, NOT uploaded.** Merged to `main` the same

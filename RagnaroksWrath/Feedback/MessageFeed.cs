@@ -78,7 +78,7 @@ namespace RavenIron.RagnaroksWrath.Feedback
         /// server without needing our own RPC.
         /// </summary>
         public static void ToPlayersNear(Vector3 pos, float radius, string text,
-                                         Placement where = Placement.TopLeft)
+                                         Placement where = Placement.TopLeft, long exceptPlayerId = 0L)
         {
             if (string.IsNullOrEmpty(text)) return;
 
@@ -104,6 +104,7 @@ namespace RavenIron.RagnaroksWrath.Feedback
                 {
                     Player p = players[i];
                     if (p == null) continue;
+                    if (exceptPlayerId != 0L && p.GetPlayerID() == exceptPlayerId) continue;
                     if (Utils.DistanceXZ(p.transform.position, pos) >= radius) continue;
                     if (!PassesRateLimit(p.GetPlayerID())) { limited++; continue; }
                     p.Message((MessageHud.MessageType)where, text);
@@ -123,7 +124,7 @@ namespace RavenIron.RagnaroksWrath.Feedback
                             ZDO zdo = characters[i];
                             if (zdo == null || !zdo.IsValid()) continue;
                             long playerId = zdo.GetLong(ZDOVars.s_playerID, 0L);
-                            if (playerId == 0) continue;
+                            if (playerId == 0 || playerId == exceptPlayerId) continue;
 
                             long owner = zdo.GetOwner();
                             if (owner == 0 || owner == selfUid) continue;   // locals already served
@@ -152,8 +153,46 @@ namespace RavenIron.RagnaroksWrath.Feedback
         }
 
         /// <summary>
+        /// Tell the one player whose character this is, wherever they stand. For a line that
+        /// belongs to that player alone (a title they earned). Not rate-limited: callers send it
+        /// once and never retry, so a limiter would lose it for good. Locally owned characters
+        /// (singleplayer, a listen host's own) get the HUD directly; anyone else gets vanilla's
+        /// "ShowMessage" routed RPC at the peer that owns their character.
+        /// </summary>
+        public static void ToCharacter(ZDO character, string text, Placement where = Placement.TopLeft)
+        {
+            if (character == null || !character.IsValid() || string.IsNullOrEmpty(text)) return;
+
+            try
+            {
+                long playerId = character.GetLong(ZDOVars.s_playerID, 0L);
+                Player local = Player.m_localPlayer;
+                if (local != null && playerId != 0L && local.GetPlayerID() == playerId)
+                {
+                    ToPlayer(local, text, where);
+                    return;
+                }
+
+                long owner = character.GetOwner();
+                ZRoutedRpc rpc = ZRoutedRpc.instance;
+                if (owner == 0L || rpc == null)
+                {
+                    RagnaroksWrath.Log.LogInfo($"MessageFeed: no peer owns the character for '{text}'.");
+                    return;
+                }
+                rpc.InvokeRoutedRPC(owner, "ShowMessage", (int)where, text);
+            }
+            catch (Exception ex)
+            {
+                RagnaroksWrath.Log.LogWarning($"MessageFeed.ToCharacter failed: {ex.Message}");
+            }
+        }
+
+        /// <summary>
         /// Tell everyone on the server. Reserve this for genuinely world-scale events — a season
-        /// turning, a Devastating Storm arriving. A world-sim mod that broadcasts routine zone
+        /// turning, the world's condition shifting. NOT a storm and NOT a title: a storm is
+        /// announced by vanilla to the players inside it, and a title to its earner and the
+        /// players beside them (owner, 2026-11-29: players far away saw both). A world-sim mod that broadcasts routine zone
         /// drift becomes noise within an hour and players turn it off.
         ///
         /// Goes through ZRoutedRpc rather than MessageHud. MessageHud.MessageAll is an *instance*

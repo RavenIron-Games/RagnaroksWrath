@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.30.1 — 2026-11-29
+
+Two fixes, no other change. **Every player must update together:** the server refuses any player on
+another version, as it has since 0.30.0.
+
+**Barren ground no longer refuses stone and flint.** Badly plagued or scorched land stopped every
+pickable, including the ones that lie on the ground rather than grow from it. It now refuses only
+the land's living yield: berries, mushrooms, thistle, dandelions, wild barley and flax, seeds and
+crops.
+
+- **New setting `BarrenIgnoredPickables`** (main file, Consequence): the pickables barren ground
+  never blocks, by object name, comma-separated. The default frees stone, flint, fallen branches,
+  tin, obsidian, crystal, bog iron, meteorites, sulfur, tar, snowballs, the four boss cores, the
+  dragon and volture eggs, the fuling totem, remains, sword pieces, pot shards and dwarven goods.
+  Add a name to free it, remove one to have barren ground refuse it, or empty the list to refuse
+  everything as before. The server's list reaches every player.
+- The grudge refusal ("the land refuses your hand") is unchanged: it is personal, and it does not
+  read this list.
+
+**Storms and titles are announced only to the players they concern.** Every player on the server
+saw a devastating storm begin and end, and every newly earned title, wherever they stood.
+
+- **Storms:** the mod's own "A devastating storm gathers." and "The storm passes." lines, sent to
+  the whole server, are gone. The storm's own banner ("A devastating storm rages", then "The storm
+  passes") still shows to every player inside it, and to anyone who walks in while it lasts.
+- **Titles:** the player who earns one is told ("You have earned Winterborn."), and so are players
+  within 64 m of them ("Skadi has earned Winterborn."). Nobody else. `AnnounceTitles` still turns
+  both off.
+
 ## 0.30.0 — 2026-11-17
 
 **Fiercer storms with real lightning, titles you choose, and the server's settings on every
