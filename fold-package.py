@@ -274,7 +274,10 @@ def main(argv):
     else:
         fold(out_path)
         describe(out_path)
-    print("Upload this same zip to Hexium AND Thunderstore." if release else "Pre-release: upload to Hexium only.")
+    if "--hexium-only" in argv:
+        print("Hexium only for this release (owner's call): its pins were checked against Hexium alone.")
+    else:
+        print("Upload this same zip to Hexium AND Thunderstore." if release else "Pre-release: upload to Hexium only.")
     return 0
 
 

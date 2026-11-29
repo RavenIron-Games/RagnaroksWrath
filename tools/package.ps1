@@ -1,4 +1,6 @@
-# Builds the store release zip: RavenIron-RagnaroksWrath-<version>.zip in dist.
+# Builds the store release zip: HexiumDist\RagnaroksWrath-v<version>.zip, the SAME layout as
+# fold-package.py (the Linux packer, which also forges the README and checks the PDB and the store pins):
+# store files at the root, plugins\RagnaroksWrath\RagnaroksWrath.dll + its matching .pdb.
 # Goes to Hexium (hexium.gg) - the only store we publish to (owner, 2026-09-03). The LAYOUT
 # is Thunderstore's package format, because that is the format Hexium consumes.
 #
@@ -36,16 +38,16 @@ if (-not (Test-Path $dll)) { Write-Host "No Release DLL at $dll" -ForegroundColo
 # by hand because PS 5.1's Compress-Archive builds zips Hexium's parser rejects
 # ("No manifest.json found") while .NET Framework's CreateFromDirectory names
 # nested entries with spec-invalid BACKSLASHES.
-$dist = "$root\dist"
+$dist = "$root\HexiumDist"
 $stage = "$dist\stage"
 if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
 New-Item -ItemType Directory -Force -Path $stage | Out-Null
 
 Copy-Item "$root\manifest.json", "$root\README.md", "$root\CHANGELOG.md", "$root\icon.png" -Destination $stage
-New-Item -ItemType Directory -Force -Path "$stage\plugins" | Out-Null
-Copy-Item $dll -Destination "$stage\plugins"
+New-Item -ItemType Directory -Force -Path "$stage\plugins\RagnaroksWrath" | Out-Null
+Copy-Item $dll, ($dll -replace '\.dll$', '.pdb') -Destination "$stage\plugins\RagnaroksWrath"
 
-$zip = "$dist\RavenIron-RagnaroksWrath-$pluginVer.zip"
+$zip = "$dist\RagnaroksWrath-v$pluginVer.zip"
 if (Test-Path $zip) { Remove-Item $zip -Force }
 Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem

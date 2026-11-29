@@ -25,6 +25,10 @@ dotnet build tools\apiprobe\Probe.csproj -v q --nologo
 # 0.1.0 stayed broken on Hexium for two days after 1.0.7.
 dotnet build tools\revprobe\RevProbe.csproj -v q --nologo
 .\tools\revprobe\bin\Debug\net10.0\RevProbe.exe "<Valheim>\valheim_Data\Managed" <dll-or-folder>
+python3 fold-package.py --check-badges --check-store   # Linux: forge README, stage HexiumDist/, fold the zip
+                           # (DLL + matching PDB; add --hexium-only when a pin is Hexium-only). Run it in a
+                           # FRESH CLONE of the release commit, after `dotnet build -c Release` there.
+.\tools\package.ps1        # Windows: same zip layout, no README forge or PDB check
 .\place-files.ps1          # sorts loose files in root into their project folders
 python tools\dnread.py libs\assembly_valheim_publicized.dll ZNet EnvMan
                            # BROKEN on Skadi's box: `python` there is the Microsoft Store
@@ -497,28 +501,38 @@ overlap if it is ever installed alongside.
 
 ## Current state
 
-**0.30.1 (2026-11-29, working tree, NOT committed, packaged or uploaded): two reported fixes.**
-(1) Barren ground refused EVERY pickable, stone and flint included; it now spares the names in the new
-main-file setting `BarrenIgnoredPickables` (40 vanilla prefabs by default: minerals, dead wood, cores,
-eggs, remains, dwarven goods; `ConsequenceMath.DefaultBarrenExemptPickables`). The grudge refusal does
-not read the list. (2) Storms and titles reached the whole server: `WeatherSystem` sent its own
-"A devastating storm gathers." / "The storm passes." to everybody on top of vanilla's in-area banner,
-and `TitleSystem` sent every title to everybody. Both `ToEveryone` calls are gone: vanilla's
-`m_startMessage`/`m_endMessage` already reach every player inside the storm (client side,
-`RandEventSystem` `SetActiveEvent`, end=true on clear, natural or `wrath storm stop`), and a title
+**0.31.1 LIVE ON HEXIUM ONLY since 2026-11-29 18:40 UTC (RavenIronStudios, upload id 732, the owner's call;
+NOT on Thunderstore, which does not serve the pinned FireFront 1.0.6).** Branch `release/0.31.1` (local,
+not pushed when this was written): `cafb762` the fixes, `2709b42` the merge of `origin/release/0.31.0`
+plus the bump, `d78a5f3` the forged README. **0.31.0 was already live (2026-11-25) from
+`origin/release/0.31.0`, a branch `main` never received** (version, FireFront 1.0.5 pin, changelog;
+no code): check the store's latest, not this file, before choosing a version. Zip
+`HexiumDist/RagnaroksWrath-v0.31.1.zip` (md5 a7af8819…, inner DLL e3b06a5b…), folded by the new
+`fold-package.py` from a fresh clone of `d78a5f3`; the clone's DLL was byte-identical to the one tested.
+The CDN copy matches it file for file except `manifest.json` (Hexium's rewrite).
+Pins: BepInExPack 5.4.2360, **FireFront 1.0.6** (all five reflected surfaces read out of the shipped 1.0.6 DLL,
+and a test server logged `FireFront 1.0.6 detected — bridging`, per-fire igniters and a storm bolt
+through `IgniteGroundNear`).
+What 0.31.1 fixes: (1) barren ground refused EVERY pickable, stone and flint included; it now spares
+the names in the new main-file setting `BarrenIgnoredPickables` (40 vanilla prefabs by default:
+minerals, dead wood, cores, eggs, remains, dwarven goods; `ConsequenceMath.DefaultBarrenExemptPickables`).
+The grudge refusal does not read the list. (2) Storms and titles reached the whole server:
+`WeatherSystem` sent its own "A devastating storm gathers." / "The storm passes." to everybody on top of
+vanilla's in-area banner, and `TitleSystem` sent every title to everybody. Both `ToEveryone` calls are
+gone: vanilla's `m_startMessage`/`m_endMessage` already reach every player inside the storm (client
+side, `RandEventSystem.SetActiveEvent`, end=true on clear, natural or `wrath storm stop`), and a title
 goes to its earner (`MessageFeed.ToCharacter`, not rate-limited) and to players within 64 m
 (`ToPlayersNear` with `exceptPlayerId`). Owner's call; it reverses the old "world-wide on purpose" comment.
-**VERIFIED on a headless 1.0.31 dedicated server by `~/valheim-testbed/autotest-ragnarokswrath/run.sh`
-(outside the repo): 17 of 17 PASS, 0 exceptions, on the build with sha256 84cb3ffa…297e.** Real
-Pickable prefabs through `Pickable.Interact` (a probe on `RPC_Pick` records the pick and skips its
-body, which needs a local player); three FAKE players (persistent character ZDOs with their own
-owner uid, appended to `ZNet.GetAllCharacterZDOS`) and a probe on `ZRoutedRpc.InvokeRoutedRPC`
-recording every `ShowMessage` and its addressee. **Control: the same rig on the pre-fix `main`
-(0b4a906, 0.30.0 code) FAILS T01/T02/T03/S04**, sending "A devastating storm gathers.",
-"TesterA is now Stormrider." and "The storm passes." to everybody. The barren half cannot run on
-0.30.0 (no such field); B06, an emptied list refusing flint, is its in-build control.
-NOT verified: a real client's eyes on the hover line and the banner, and a second real player.
-Harness 559/559. Built on Linux against a `libs\` made by publicizing libs-Tools' 1.0.31 set.
+**Gate:** Release build 0 warnings; revprobe 74/74 types and 219/219 members on the 1.0.31 client and
+server; harness 559/559; **headless 1.0.31 dedicated-server autotest
+`~/valheim-testbed/autotest-ragnarokswrath/run.sh` (outside the repo) 17/17 on the shipped DLL, with
+FireFront 1.0.6 loaded.** It drives real Pickable prefabs through `Pickable.Interact` (a probe on
+`RPC_Pick` records the pick and skips its body), and three FAKE players (persistent character ZDOs with
+their own owner uid, appended to `ZNet.GetAllCharacterZDOS`) with a probe recording every `ShowMessage`
+and its addressee. **Control: the same rig on the pre-fix `main` (0.30.0 code) FAILS T01/T02/T03/S04.**
+NOT ASSESSED: a real client's eyes on the hover line and banner, a second real player, a clean
+mod-manager install of the zip, old saves (gate steps 9-11). No `LICENSE.md` ships: none was ever chosen.
+Built on Linux against a `libs\` made by publicizing libs-Tools' 1.0.31 set.
 
 **0.30.0 cut 2026-11-17 (pins FireFront 1.0.4, BepInExPack 5.4.2360; both live on Hexium and
 Thunderstore that day), packaged from a fresh clone, NOT uploaded.** Merged to `main` the same
