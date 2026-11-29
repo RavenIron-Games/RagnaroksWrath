@@ -501,6 +501,17 @@ overlap if it is ever installed alongside.
 
 ## Current state
 
+**0.31.2 LIVE ON HEXIUM ONLY since 2026-11-29 18:45 UTC (RavenIronStudios, upload id 732), folded from
+`937735c`, merged to `main` by PR (see git log) and tagged `v0.31.2`; 0.31.1 is tagged `v0.31.1` on `d78a5f3`.**
+The only change from 0.31.1: eight more names in the default `BarrenIgnoredPickables` (owner, 2026-11-29):
+`Pickable_HardRockOffspring`, `Pickable_MeatPile`, `Pickable_Hairstrands01/02`, `hanging_hairstrands`,
+`LuredWisp`, `Pickable_RoyalJelly`, `Pickable_GlowWorm`; 48 names now. A file 0.31.1 wrote keeps its list
+(BepInEx never replaces a written value), which the changelog tells owners. Zip md5 6b0fea28…, inner DLL
+240153d8…, byte-identical to the DLL the autotest passed 18/18 with FireFront 1.0.6 (new B09: jelly, wisp,
+hair strand pick on barren ground); fold 0 failed of 28; revprobe 219/219 members on client and server;
+harness 559/559. CDN copy matches file for file except `manifest.json` (Hexium's rewrite).
+NOT ASSESSED, as for 0.31.1: a real client's eyes, a second real player, a clean mod-manager install, old saves.
+
 **0.31.1 LIVE ON HEXIUM ONLY since 2026-11-29 18:40 UTC (RavenIronStudios, upload id 732, the owner's call;
 NOT on Thunderstore, which does not serve the pinned FireFront 1.0.6).** Branch `release/0.31.1` (local,
 not pushed when this was written): `cafb762` the fixes, `2709b42` the merge of `origin/release/0.31.0`

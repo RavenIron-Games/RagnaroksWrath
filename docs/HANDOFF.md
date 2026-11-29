@@ -1,23 +1,18 @@
-# Session handoff — 2026-11-29 (0.31.1 live on Hexium: barren ground spares stone and flint; storms and titles stop reaching the whole server)
+# Session handoff — 2026-11-29 (0.31.1 and 0.31.2 live on Hexium; merged to main and tagged)
 
 Read `CLAUDE.md`'s Current state first: it has what shipped, the gate results and the store evidence.
-0.31.1 is on Hexium only (RavenIronStudios), from branch `release/0.31.1`, which was NOT pushed or
-merged to `main` when this was written.
+0.31.1 (barren ground spares stone and flint; storms and titles stop reaching the whole server) and
+0.31.2 (eight more barren-exempt pickables) are on Hexium only, under RavenIronStudios. Branch
+`release/0.31.1` was merged to `main` by PR; `v0.31.1` and `v0.31.2` are tagged.
 
 Next steps, in order:
-1. Push `release/0.31.1` and open the PR into `main` (owner's call). `main` never received
-   `release/0.31.0` either; this branch carries both.
-2. Tag `v0.31.1` on `d78a5f3` (the commit the zip was folded from) if the owner wants tags.
-3. Thunderstore: this zip pins FireFront 1.0.6, which Thunderstore does not serve. Upload FireFront
-   1.0.6 there first if RW 0.31.1 should follow.
-4. One look in a real client: the barren hover line on a berry bush beside a flint, the storm banner
+1. Thunderstore, if wanted: the zips pin FireFront 1.0.6, which Thunderstore does not serve. Upload
+   FireFront 1.0.6 there first, then the same RW zip (`python3 fold-package.py --check-store` without
+   `--hexium-only` must pass).
+2. One look in a real client: the barren hover line on a berry bush beside a flint, the storm banner
    seen from inside and NOT from outside, a title line seen by a second player nearby.
 
-Open questions for the owner:
-- Seven pickables were left off the default exemption list because their nature was unclear:
-  `Pickable_HardRockOffspring`, `Pickable_MeatPile`, `Pickable_Hairstrands01/02`, `hanging_hairstrands`,
-  `LuredWisp`, `Pickable_RoyalJelly`, `Pickable_GlowWorm`.
-- No `LICENSE.md` ships with RW (the sibling mods carry one each, with different texts). Pick one?
+Deferred by the owner (2026-11-29, "worry about it later"): RW ships no `LICENSE.md`.
 
 # Session handoff — 2026-09-25 (0.29.0: the wild answers a spawn war again)
 
