@@ -2656,7 +2656,10 @@ namespace RagnaroksWrath.Tests
                 && ConsequenceMath.IsBarrenExempt("Pickable_Branch(Clone)", exempt)
                 && ConsequenceMath.IsBarrenExempt("Pickable_Tin(Clone)", exempt)
                 && ConsequenceMath.IsBarrenExempt("Pickable_SurtlingCoreStand(Clone)", exempt)
-                && ConsequenceMath.IsBarrenExempt("Pickable_DragonEgg(Clone)", exempt));
+                && ConsequenceMath.IsBarrenExempt("Pickable_DragonEgg(Clone)", exempt)
+                && ConsequenceMath.IsBarrenExempt("Pickable_RoyalJelly(Clone)", exempt)
+                && ConsequenceMath.IsBarrenExempt("LuredWisp(Clone)", exempt)
+                && ConsequenceMath.IsBarrenExempt("hanging_hairstrands(Clone)", exempt));
             Check("and still refuses what the land grows: berries, mushrooms, wild crops, planted crops",
                 !ConsequenceMath.IsBarrenExempt("RaspberryBush(Clone)", exempt)
                 && !ConsequenceMath.IsBarrenExempt("BlueberryBush(Clone)", exempt)
@@ -2670,7 +2673,7 @@ namespace RagnaroksWrath.Tests
                     var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
                     foreach (string e in exempt.Split(','))
                         if (e.Trim().Length == 0 || e.Trim() != e || !seen.Add(e)) return false;
-                    return seen.Count == 40; }))());
+                    return seen.Count == 48; }))());
             Check("an admin's own list is total: it replaces the default, and empty exempts nothing",
                 ConsequenceMath.IsBarrenExempt("RaspberryBush(Clone)", "raspberrybush, Pickable_Stone")
                 && !ConsequenceMath.IsBarrenExempt("Pickable_Flint(Clone)", "raspberrybush, Pickable_Stone")

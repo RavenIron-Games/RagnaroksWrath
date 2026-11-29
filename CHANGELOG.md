@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.31.2 — 2026-11-29
+
+**Barren ground lets eight more things be taken.** Hair strands (`Pickable_Hairstrands01`,
+`Pickable_Hairstrands02`, `hanging_hairstrands`), wisps (`LuredWisp`), royal jelly, glow worms, meat
+piles and rock offspring (`Pickable_HardRockOffspring`) join the default `BarrenIgnoredPickables`,
+which now holds 48 names. No other change. **Every player must update together**, as since 0.30.0.
+
+- **A server that already ran 0.31.1 keeps its own list.** BepInEx writes a setting's default into the
+  file the first time and never replaces it after. To pick up the eight, add them to
+  `BarrenIgnoredPickables`, or delete that line so 0.31.2 writes the new default.
+
 ## 0.31.1 — 2026-11-29
 
 Two fixes, and FireFront 1.0.6. **Every player must update together:** the server refuses any player

@@ -117,8 +117,9 @@ namespace RavenIron.RagnaroksWrath.Core
             => IsOnPrefabList(objectName, csvList);
 
         /// <summary>The shipped exemption list. Minerals and dead wood, the boss cores and
-        /// eggs that summoning and crafting need, and the remains, shards and dwarven goods
-        /// that lie on the ground rather than grow from it. Every name was read out of
+        /// eggs that summoning and crafting need, the remains, shards and dwarven goods
+        /// that lie on the ground rather than grow from it, and (0.31.2) hair strands, wisps,
+        /// royal jelly, glow worms, meat piles and rock offspring. Every name was read out of
         /// Valheim's own prefab list (ZNetScene, 1.0.15); a name that does not exist simply
         /// never matches.</summary>
         public const string DefaultBarrenExemptPickables =
@@ -133,7 +134,11 @@ namespace RavenIron.RagnaroksWrath.Core
             "Pickable_ForestCryptRemains04,Pickable_MountainRemains01_buried,Pickable_Charredskull," +
             "Pickable_Swordpiece1,Pickable_Swordpiece2,Pickable_Swordpiece3,Pickable_Pot_Shard," +
             "Pickable_DvergrLantern,Pickable_DvergrStein,Pickable_DvergerThing,Pickable_DvergrMineTreasure," +
-            "Pickable_MorkHallaTreasure,Pickable_Fishingrod";
+            "Pickable_MorkHallaTreasure,Pickable_Fishingrod," +
+            // Added in 0.31.2 at the owner's word: rock offspring, meat piles, hair strands, wisps,
+            // royal jelly and glow worms are taken from the land, not grown by it.
+            "Pickable_HardRockOffspring,Pickable_MeatPile,Pickable_Hairstrands01,Pickable_Hairstrands02," +
+            "hanging_hairstrands,LuredWisp,Pickable_RoyalJelly,Pickable_GlowWorm";
 
         /// <summary>
         /// Whether an object's prefab is on a comma-separated list. Instantiated objects are

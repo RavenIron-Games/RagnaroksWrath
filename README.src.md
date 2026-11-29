@@ -26,14 +26,15 @@ There is no tracker, no dashboard, no HUD. The world tells you itself: a sickly 
 
 {{rune ᛞ | NEW IN {{version}} | THE LAND KEEPS ITS STONES | 8b1e1e}}
 
-**Barren ground lets you pick up stone and flint again, and storms and titles stop shouting across the whole server.**
+**Barren ground lets you pick up stone and flint again (and wisps, jelly and hair strands), and storms and titles stop shouting across the whole server.**
 
 | You | It |
 |---|---|
-| **Walk barren ground** | berries, mushrooms and crops still refuse you, but stone, flint, branches, ores, cores, eggs and old remains can be picked up again. They lie on the land; they do not grow from it |
+| **Walk barren ground** | berries, mushrooms and crops still refuse you, but stone, flint, branches, ores, cores, eggs, old remains, wisps, royal jelly and hair strands can be taken again. They lie on the land; they do not grow from it |
 | **Run the server** | {{key BarrenIgnoredPickables}} lists what barren ground never blocks. Add a name to free it, remove one to lock it, empty it to block everything |
 | **Stand far from a storm** | you no longer hear about it. The storm's own banner still greets everyone inside it, and anyone who walks in |
 | **Earn a title** | you are told, and so are the players standing near you. Nobody else |
+| **Update from 0.31.1** | a server keeps the list it already wrote: add the eight new names, or delete the {{key BarrenIgnoredPickables}} line to take the new default |
 | **Update** | the server and every player together: a player on any other version is refused at the door |
 
 🔹 Everything else in this version, and every version before it, is in the CHANGELOG.
