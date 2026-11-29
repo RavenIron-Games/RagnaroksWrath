@@ -3,7 +3,7 @@
 # ⛈️ Ragnarok's Wrath
 
 ![ᚺ RAGNAROK'S WRATH · THE LAND REMEMBERS](https://img.shields.io/badge/RAGNAROK%27S_WRATH-THE_LAND_REMEMBERS-4a6b2e?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMiAxVjEzTTggMVYxM00yIDVMOCA5IiBmaWxsPSJub25lIiBzdHJva2U9IiM5YmFkOGMiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D)
-![VERSION · 0.30.1](https://img.shields.io/badge/VERSION-0.30.1-8b1e1e?style=for-the-badge&labelColor=1b1b1b)
+![VERSION · 0.31.1](https://img.shields.io/badge/VERSION-0.31.1-8b1e1e?style=for-the-badge&labelColor=1b1b1b)
 ![CLIENT + SERVER · ONE DLL ON BOTH](https://img.shields.io/badge/CLIENT_%2B_SERVER-ONE_DLL_ON_BOTH-1f4e79?style=for-the-badge&labelColor=1b1b1b)
 
 | ⛈️ **Storms** | 🦠 **Plague** | 🧠 **Every zone** | 🚫 **No HUD** |
@@ -20,7 +20,7 @@ There is no tracker, no dashboard, no HUD. The world tells you itself: a sickly 
 
 ---
 
-![ᛞ NEW IN 0.30.1 · THE LAND KEEPS ITS STONES](https://img.shields.io/badge/NEW_IN_0.30.1-THE_LAND_KEEPS_ITS_STONES-8b1e1e?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAyVjEyTDkgMlYxMkwxIDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmODM4MyIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)
+![ᛞ NEW IN 0.31.1 · THE LAND KEEPS ITS STONES](https://img.shields.io/badge/NEW_IN_0.31.1-THE_LAND_KEEPS_ITS_STONES-8b1e1e?style=for-the-badge&labelColor=1b1b1b&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDEyIDE2Ij48cGF0aCBkPSJNMSAyVjEyTDkgMlYxMkwxIDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JmODM4MyIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)
 
 **Barren ground lets you pick up stone and flint again, and storms and titles stop shouting across the whole server.**
 
