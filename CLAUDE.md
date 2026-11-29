@@ -501,7 +501,11 @@ overlap if it is ever installed alongside.
 
 ## Current state
 
-**0.31.2 LIVE ON HEXIUM ONLY since 2026-11-29 18:45 UTC (RavenIronStudios, upload id 732), folded from
+**0.31.2 LIVE ON HEXIUM (2026-11-29 18:45 UTC, upload id 732) AND THUNDERSTORE (later the same day), the same
+zip on both (md5 6b0fea28…; Thunderstore's copy downloaded back, every file identical).** Thunderstore needed
+FireFront 1.0.6 first: Hexium's 1.0.6 package went up there unchanged except `manifest.json`, which is the
+repo's `v1.0.6` one (Hexium's served copy has the BepInExPack dependency stripped). Before the RW upload the
+fold's `--check-store` resolved all four pins on both stores (0 failed of 30). **0.31.2 was folded from
 `937735c`, merged to `main` by PR (see git log) and tagged `v0.31.2`; 0.31.1 is tagged `v0.31.1` on `d78a5f3`.**
 The only change from 0.31.1: eight more names in the default `BarrenIgnoredPickables` (owner, 2026-11-29):
 `Pickable_HardRockOffspring`, `Pickable_MeatPile`, `Pickable_Hairstrands01/02`, `hanging_hairstrands`,
@@ -513,7 +517,7 @@ harness 559/559. CDN copy matches file for file except `manifest.json` (Hexium's
 NOT ASSESSED, as for 0.31.1: a real client's eyes, a second real player, a clean mod-manager install, old saves.
 
 **0.31.1 LIVE ON HEXIUM ONLY since 2026-11-29 18:40 UTC (RavenIronStudios, upload id 732, the owner's call;
-NOT on Thunderstore, which does not serve the pinned FireFront 1.0.6).** Branch `release/0.31.1` (local,
+never sent to Thunderstore, which then had no FireFront 1.0.6; Thunderstore went from 0.30.0 to 0.31.2).** Branch `release/0.31.1` (local,
 not pushed when this was written): `cafb762` the fixes, `2709b42` the merge of `origin/release/0.31.0`
 plus the bump, `d78a5f3` the forged README. **0.31.0 was already live (2026-11-25) from
 `origin/release/0.31.0`, a branch `main` never received** (version, FireFront 1.0.5 pin, changelog;
