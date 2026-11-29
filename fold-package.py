@@ -22,6 +22,7 @@ USAGE
     dotnet build RagnaroksWrath/RagnaroksWrath.csproj -c Release && python3 fold-package.py
     python3 fold-package.py --check-badges     ... and fetch every README badge once (200 + SVG)
     python3 fold-package.py --check-store      ... and ask Hexium and Thunderstore whether every pinned dependency exists
+    python3 fold-package.py --check-store --hexium-only   ... for a zip going to Hexium alone (owner's call per release)
     python3 fold-package.py --out-dir DIR      write to DIR instead (trial builds)
     python3 fold-package.py --force            rebuild a zip that exists
 
@@ -181,7 +182,7 @@ def validate():
     return m, release, errors, notes
 
 
-def check_store(manifest):
+def check_store(manifest, hexium_only=False):
     """Every pinned dependency must resolve on both stores, or the install fails (CLAUDE.md, the dependency trap)."""
     global CHECKS
     errors = []
@@ -189,8 +190,10 @@ def check_store(manifest):
         parts = dep.rsplit("-", 1)
         team, name = parts[0].split("-", 1)
         ver = parts[1]
-        for store, url in (("Hexium", f"https://valheim.hexium.gg/api/experimental/package/{team}/{name}/{ver}/"),
-                           ("Thunderstore", f"https://thunderstore.io/api/experimental/package/{team}/{name}/{ver}/")):
+        stores = [("Hexium", f"https://valheim.hexium.gg/api/experimental/package/{team}/{name}/{ver}/")]
+        if not hexium_only:
+            stores.append(("Thunderstore", f"https://thunderstore.io/api/experimental/package/{team}/{name}/{ver}/"))
+        for store, url in stores:
             try:
                 req = urllib.request.Request(url, headers={"User-Agent": "fold-package"})
                 with urllib.request.urlopen(req, timeout=20) as r:
@@ -252,7 +255,7 @@ def main(argv):
     m, release, errors, notes = validate()
     errors = problems + errors
     if "--check-store" in argv:
-        errors += check_store(m)
+        errors += check_store(m, hexium_only="--hexium-only" in argv)
     for note in notes:
         print("note:", note)
     checks = CHECKS + len(problems)

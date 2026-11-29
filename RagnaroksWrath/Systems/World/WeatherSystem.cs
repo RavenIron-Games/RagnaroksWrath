@@ -570,7 +570,7 @@ namespace RavenIron.RagnaroksWrath.Systems.World
             _sinceStormEnded = 0f;
 
             // No line of our own: vanilla's banner ("A devastating storm rages") reaches every
-            // player inside the storm, and again whenever one walks in. Until 0.30.0 this also
+            // player inside the storm, and again whenever one walks in. Through 0.31.0 this also
             // told the whole server "A devastating storm gathers.", and players far from it read
             // that as a storm on them (owner, 2026-11-29). The storm belongs to those under it.
 
