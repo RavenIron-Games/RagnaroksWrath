@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace RavenIron.RagnaroksWrath.Core
 {
@@ -99,12 +100,55 @@ namespace RavenIron.RagnaroksWrath.Core
         }
 
         /// <summary>
-        /// Whether a spawned object's prefab is on the passive-wildlife list. Instantiated
-        /// objects are named "Deer(Clone)", so the name is truncated at the first '(' before
-        /// an exact, case-insensitive match — exact, because "Boar" must not match
-        /// "BoarPiggy" and quietly sicken someone's breeding pen.
+        /// Whether a spawned object's prefab is on the passive-wildlife list — exact, because
+        /// "Boar" must not match "BoarPiggy" and quietly sicken someone's breeding pen.
         /// </summary>
         public static bool IsPassivePrefab(string objectName, string csvList)
+            => IsOnPrefabList(objectName, csvList);
+
+        /// <summary>
+        /// The pickables barren ground still lets a player take, by prefab name. Barren is
+        /// "the land bears nothing": a berry bush or a mushroom is the land's living yield,
+        /// a stone, a flint, a fallen branch, an ore, a core or a dragon egg is not, and the
+        /// first release refused those too (reported 2026-11-29). Same matching as the
+        /// wildlife list: exact after the "(Clone)" is cut, case-insensitive.
+        /// </summary>
+        public static bool IsBarrenExempt(string objectName, string csvList)
+            => IsOnPrefabList(objectName, csvList);
+
+        /// <summary>The shipped exemption list. Minerals and dead wood, the boss cores and
+        /// eggs that summoning and crafting need, the remains, shards and dwarven goods
+        /// that lie on the ground rather than grow from it, and (0.31.2) hair strands, wisps,
+        /// royal jelly, glow worms, meat piles and rock offspring. Every name was read out of
+        /// Valheim's own prefab list (ZNetScene, 1.0.15); a name that does not exist simply
+        /// never matches.</summary>
+        public const string DefaultBarrenExemptPickables =
+            "Pickable_Stone,Pickable_StoneRock,Placeable_Stone,Pickable_Flint," +
+            "Pickable_Branch,Pickable_Branch_Snow," +
+            "Pickable_Tin,Pickable_Obsidian,Pickable_MountainCaveObsidian,Pickable_MountainCaveCrystal," +
+            "Pickable_BogIronOre,Pickable_Meteorite,Pickable_SulfurRock,Pickable_Ashstone," +
+            "Pickable_Tar,Pickable_TarBig,Pickable_Snowball," +
+            "Pickable_SurtlingCoreStand,Pickable_BlackCoreStand,Pickable_MoltenCoreStand,Pickable_FrostCoreHanger," +
+            "Pickable_DragonEgg,Pickable_VoltureEgg,goblin_totempole," +
+            "Pickable_ForestCryptRemains01,Pickable_ForestCryptRemains02,Pickable_ForestCryptRemains03," +
+            "Pickable_ForestCryptRemains04,Pickable_MountainRemains01_buried,Pickable_Charredskull," +
+            "Pickable_Swordpiece1,Pickable_Swordpiece2,Pickable_Swordpiece3,Pickable_Pot_Shard," +
+            "Pickable_DvergrLantern,Pickable_DvergrStein,Pickable_DvergerThing,Pickable_DvergrMineTreasure," +
+            "Pickable_MorkHallaTreasure,Pickable_Fishingrod," +
+            // Added in 0.31.2 at the owner's word: rock offspring, meat piles, hair strands, wisps,
+            // royal jelly and glow worms are taken from the land, not grown by it.
+            "Pickable_HardRockOffspring,Pickable_MeatPile,Pickable_Hairstrands01,Pickable_Hairstrands02," +
+            "hanging_hairstrands,LuredWisp,Pickable_RoyalJelly,Pickable_GlowWorm";
+
+        /// <summary>
+        /// Whether an object's prefab is on a comma-separated list. Instantiated objects are
+        /// named "Deer(Clone)", so the name is truncated at the first '(' before an exact,
+        /// case-insensitive match. Exact, because "Boar" must not match "BoarPiggy".
+        /// The parsed list is cached against the string it came from, so a hover line that
+        /// asks every frame does not split the list every frame; a new value (an edit, or
+        /// the server's copy arriving through ServerSync) is a new string and reparses.
+        /// </summary>
+        public static bool IsOnPrefabList(string objectName, string csvList)
         {
             if (string.IsNullOrEmpty(objectName) || string.IsNullOrEmpty(csvList)) return false;
 
@@ -112,12 +156,31 @@ namespace RavenIron.RagnaroksWrath.Core
             string name = (paren >= 0 ? objectName.Substring(0, paren) : objectName).Trim();
             if (name.Length == 0) return false;
 
-            string[] entries = csvList.Split(',');
-            for (int i = 0; i < entries.Length; i++)
-                if (string.Equals(entries[i].Trim(), name, StringComparison.OrdinalIgnoreCase))
-                    return true;
+            return ParsedList(csvList).Contains(name);
+        }
 
-            return false;
+        private static readonly object _listLock = new object();
+        private static readonly Dictionary<string, HashSet<string>>
+            _lists = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal);
+
+        private static HashSet<string> ParsedList(string csvList)
+        {
+            lock (_listLock)
+            {
+                if (_lists.TryGetValue(csvList, out var set)) return set;
+
+                set = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                foreach (string entry in csvList.Split(','))
+                {
+                    string e = entry.Trim();
+                    if (e.Length > 0) set.Add(e);
+                }
+                // A handful of lists live at once (wildlife, barren exemptions, and whatever
+                // an admin typed on the way to their final value); never let edits grow this.
+                if (_lists.Count >= 16) _lists.Clear();
+                _lists[csvList] = set;
+                return set;
+            }
         }
     }
 }

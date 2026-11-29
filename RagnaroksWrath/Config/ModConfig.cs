@@ -168,6 +168,7 @@ namespace RavenIron.RagnaroksWrath.Config
         // ---- Consequence ----------------------------------------------------------------
         public static ConfigEntry<float>  ConsequenceIntervalSeconds;
         public static ConfigEntry<bool>   ConsequenceBarren;
+        public static ConfigEntry<string> BarrenIgnoredPickables;
         public static ConfigEntry<bool>   ConsequenceEmpower;
         public static ConfigEntry<bool>   ConsequenceSicken;
         public static ConfigEntry<bool>   ConsequenceWither;
@@ -765,7 +766,15 @@ namespace RavenIron.RagnaroksWrath.Config
 
                 ConsequenceBarren = cfg.Bind(ConsequenceSection, "ConsequenceBarren", true,
                     "Stops berries, mushrooms and other pickables from being harvested on badly plagued or " +
-                    "scorched ground, with an in-world message explaining why. " +
+                    "scorched ground, with a message saying why. Stone, flint, branches, ores " +
+                    "and the rest of BarrenIgnoredPickables can still be picked up. " +
+                    "Read on each player's own game, so give every player the same value.");
+
+                BarrenIgnoredPickables = cfg.Bind(ConsequenceSection, "BarrenIgnoredPickables",
+                    ConsequenceMath.DefaultBarrenExemptPickables,
+                    "Comma-separated pickable names that barren ground never blocks, matched exactly, " +
+                    "ignoring case. The default covers stone, flint, branches, ores, cores, eggs and remains. " +
+                    "Empty blocks every pickable. " +
                     "Read on each player's own game, so give every player the same value.");
 
                 ConsequenceEmpower = cfg.Bind(ConsequenceSection, "ConsequenceEmpower", true,
@@ -1075,8 +1084,8 @@ namespace RavenIron.RagnaroksWrath.Config
                     "plagued zone.");
 
                 AnnounceTitles = cfg.Bind(TitlesSection, "AnnounceTitles", true,
-                    "Announces a newly earned title to everyone on the server. Titles are rare by design, " +
-                    "so this should not spam chat.");
+                    "Tells a player when they earn a title, and players standing near them. Players " +
+                    "elsewhere on the server are not told.");
 
                 // ---- 13 - Titles, advanced file ----
 

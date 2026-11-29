@@ -1,3 +1,19 @@
+# Session handoff — 2026-11-29 (0.31.1 and 0.31.2 live on Hexium; merged to main and tagged)
+
+Read `CLAUDE.md`'s Current state first: it has what shipped, the gate results and the store evidence.
+0.31.1 (barren ground spares stone and flint; storms and titles stop reaching the whole server) and
+0.31.2 (eight more barren-exempt pickables) are on Hexium only, under RavenIronStudios. Branch
+`release/0.31.1` was merged to `main` by PR; `v0.31.1` and `v0.31.2` are tagged.
+
+Next steps, in order:
+1. Thunderstore, if wanted: the zips pin FireFront 1.0.6, which Thunderstore does not serve. Upload
+   FireFront 1.0.6 there first, then the same RW zip (`python3 fold-package.py --check-store` without
+   `--hexium-only` must pass).
+2. One look in a real client: the barren hover line on a berry bush beside a flint, the storm banner
+   seen from inside and NOT from outside, a title line seen by a second player nearby.
+
+Deferred by the owner (2026-11-29, "worry about it later"): RW ships no `LICENSE.md`.
+
 # Session handoff — 2026-09-25 (0.29.0: the wild answers a spawn war again)
 
 **0.29.0** is PR #13 (`Patch_SpawnWar`, `ContestWildMaxSpawned` retired at config version 3,

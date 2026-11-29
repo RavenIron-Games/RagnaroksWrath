@@ -465,7 +465,8 @@ namespace RavenIron.RagnaroksWrath.Systems.World
                 $"(forceWeather={ModConfig.StormsForceWeather.Value}); at the centre: " +
                 $"plagueSpread x{PlagueSpreadMultiplierAt(probe):F2}.");
 
-            if (!StormActive) MessageFeed.ToEveryone("The storm passes.");
+            // No line of our own when it ends: vanilla shows the event's end message ("The storm
+            // passes") to every player still inside it, and nobody else has reason to hear it.
         }
 
         // ---- forced storms (`wrath storm start` / `stop`) -----------------------------------
@@ -518,7 +519,7 @@ namespace RavenIron.RagnaroksWrath.Systems.World
             system.ResetRandomEvent();   // public; ends the slot's event, which we just proved is ours
             RefreshStormState();
             if (StormActive) { message = "the storm did not end; the server log may say why."; return false; }
-            _live.ReportTransition();    // "storm ended" and "The storm passes", now rather than next tick
+            _live.ReportTransition();    // "storm ended" in the log now rather than next tick (vanilla tells the players inside)
             _live._sinceStormEnded = 0f;
             message = "the storm is over.";
             RagnaroksWrath.Log.LogInfo("[WeatherSystem] storm ended by command.");
@@ -568,10 +569,10 @@ namespace RavenIron.RagnaroksWrath.Systems.World
 
             _sinceStormEnded = 0f;
 
-            // Vanilla's own banner reaches players inside the event area; this reaches everyone,
-            // including those far from it, which is the point of a world event being felt
-            // world-wide. Deliberately two messages to two audiences, not one duplicated.
-            MessageFeed.ToEveryone("A devastating storm gathers.");
+            // No line of our own: vanilla's banner ("A devastating storm rages") reaches every
+            // player inside the storm, and again whenever one walks in. Through 0.31.0 this also
+            // told the whole server "A devastating storm gathers.", and players far from it read
+            // that as a storm on them (owner, 2026-11-29). The storm belongs to those under it.
 
             // The look is named here because it is the difference between a storm that can start
             // fires and one that cannot, and because "no bolts fell" has two causes - a wet sky,

@@ -4,7 +4,7 @@
     <TargetFramework>net472</TargetFramework>
     <AssemblyName>RagnaroksWrath</AssemblyName>
     <RootNamespace>RavenIron.RagnaroksWrath</RootNamespace>
-    <Version>0.30.0</Version>
+    <Version>0.31.2</Version>
     <LangVersion>latest</LangVersion>
     <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
@@ -23,6 +23,12 @@
          checked out. The SDK maps each source root to /_/, /_1/, ... in the
          DLL, the PDB and the PDB's Source Link table alike. -->
     <DeterministicSourcePaths>true</DeterministicSourcePaths>
+    <!-- The PDB ships beside the DLL (studio rule, 2026-11-20). No Source Link: it writes the repo URL and the
+         git commit into the PDB, so an unchanged source in a new commit made a new PDB, and a private remote's
+         address went out with every package. The SourceRoot below still maps every source path to /_/. -->
+    <DebugType>portable</DebugType>
+    <EnableSourceLink>false</EnableSourceLink>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
   </PropertyGroup>
 
   <ItemGroup>

@@ -27,3 +27,7 @@ dist/
 
 # The robot player (private tooling, never on GitHub)
 tools/autotest/
+
+# Store staging and release zips (fold-package.py stages HexiumDist/ from the repo root)
+HexiumDist/
+*.zip.tmp

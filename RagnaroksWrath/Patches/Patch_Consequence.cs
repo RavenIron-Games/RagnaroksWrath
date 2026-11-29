@@ -22,6 +22,16 @@ namespace RavenIron.RagnaroksWrath.Patches
     /// </summary>
     internal static class ConsequenceGate
     {
+        /// <summary>Barren ground refusing THIS pickable: the zone is barren and the
+        /// pickable is not on the exemption list. The grudge refusal (ShunnedAt) does not
+        /// consult the list; it is personal, not the land's yield.</summary>
+        public static bool BarrenFor(Pickable pickable)
+        {
+            if (!BarrenAt(pickable.transform.position)) return false;
+            return !ConsequenceMath.IsBarrenExempt(pickable.gameObject.name,
+                ModConfig.BarrenIgnoredPickables.Value);
+        }
+
         public static bool BarrenAt(Vector3 pos)
         {
             if (!ModConfig.EnableConsequence.Value || !ModConfig.ConsequenceBarren.Value) return false;
@@ -70,7 +80,8 @@ namespace RavenIron.RagnaroksWrath.Patches
         }
     }
 
-    /// <summary>Plagued or scorched ground refuses the pick — the land gone quiet.</summary>
+    /// <summary>Plagued or scorched ground refuses the pick — the land gone quiet. What
+    /// lies on the ground rather than grows from it (BarrenIgnoredPickables) is still taken.</summary>
     [HarmonyPatch(typeof(Pickable), nameof(Pickable.Interact))]
     [HarmonyPriority(Priority.Low)]
     public static class Patch_Pickable_Interact
@@ -82,7 +93,7 @@ namespace RavenIron.RagnaroksWrath.Patches
             {
                 if (!__runOriginal) return true;   // someone earlier already cancelled; no opinion
 
-                bool barren = ConsequenceGate.BarrenAt(__instance.transform.position);
+                bool barren = ConsequenceGate.BarrenFor(__instance);
                 bool shunned = !barren && ConsequenceGate.ShunnedAt(__instance.transform.position);
                 if (!barren && !shunned) return true;
 
@@ -112,7 +123,7 @@ namespace RavenIron.RagnaroksWrath.Patches
             {
                 if (string.IsNullOrEmpty(__result)) return;   // picked/disabled — nothing to explain
 
-                if (ConsequenceGate.BarrenAt(__instance.transform.position))
+                if (ConsequenceGate.BarrenFor(__instance))
                     __result += "\n<color=#9a8f6a>withered — this land bears nothing</color>";
                 else if (ConsequenceGate.ShunnedAt(__instance.transform.position))
                     __result += "\n<color=#9a8f6a>the land remembers what you did here</color>";
